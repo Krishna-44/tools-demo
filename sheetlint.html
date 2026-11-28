@@ -1,0 +1,95 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>SheetLint — quarterly-margin.xlsx</title><style>
+:root{--bg:#fbfbfa;--panel:#fff;--fg:#1b1b19;--muted:#6b6b66;--line:#e3e2dd;
+--high:#b3261e;--med:#9a6700;--low:#55606e;--accent:#1b4965;--code:#f4f4f1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#1a1a18;--panel:#222220;--fg:#eceae4;--muted:#9a978f;--line:#33322e;
+--high:#f2998f;--med:#e3b341;--low:#9aa7b4;--accent:#7fb3d3;--code:#1f1f1d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:12px;margin-bottom:22px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+padding:12px 14px}
+.tile .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tile .v{font-size:22px;font-weight:650;margin-top:3px;font-variant-numeric:tabular-nums}
+.f{background:var(--panel);border:1px solid var(--line);border-left-width:3px;
+border-radius:9px;padding:14px 16px;margin-bottom:11px}
+.f.high{border-left-color:var(--high)}.f.medium{border-left-color:var(--med)}
+.f.low{border-left-color:var(--low)}
+.f .top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.cellref{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;
+background:var(--code);border:1px solid var(--line);padding:1px 6px;border-radius:4px}
+.f .ttl{font-weight:650;flex:1;min-width:200px}
+.meta{font-size:11.5px;color:var(--muted);margin-top:6px}
+.meta span+span:before{content:"·";margin:0 7px}
+.f p{margin:9px 0 0;font-size:13.5px}
+.fix{margin-top:8px;padding:8px 12px;border-left:2px solid var(--accent);
+background:var(--code);border-radius:0 6px 6px 0;font-size:13px}
+details{margin-top:8px;font-size:12px}summary{cursor:pointer;color:var(--muted)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;
+padding:9px 11px;overflow:auto;font-size:11.5px;margin:6px 0 0}
+.note{font-size:13px;color:var(--muted)}
+h2{font-size:15px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:12px;color:var(--muted)}
+@media print{body{background:#fff}.f,.tile{break-inside:avoid}}
+</style></head><body><div class='wrap'><h1>SheetLint — quarterly-margin.xlsx</h1><div class='sub'>3 sheet(s) · 124 cells · 52 formulas · 11 check(s) run</div><div class='tiles'><div class='tile'><div class='k'>High</div><div class='v'>5</div></div><div class='tile'><div class='k'>Medium</div><div class='v'>4</div></div><div class='tile'><div class='k'>Low</div><div class='v'>2</div></div><div class='tile'><div class='k'>Not checked</div><div class='v'>1</div></div></div><div class='f high'><div class='top'><span class='cellref'>Bonus!B2, B3</span><span class='ttl'>B2 is part of a circular reference</span></div><div class='meta'><span>circular_reference</span><span>confidence 1.00</span></div><p>These cells depend on each other in a loop: Bonus!B2 → Bonus!B3 → Bonus!B2. Excel cannot settle on an answer, so it either shows zero or iterates to whatever its settings allow. Either way the number is not the one anybody intended.</p><div class='fix'><strong>Fix:</strong> Break the loop: one of these cells has to be an input rather than a calculation.</div><details><summary>Detail</summary><pre>{
+  &quot;cycle&quot;: [
+    &quot;Bonus!B2&quot;,
+    &quot;Bonus!B3&quot;
+  ]
+}</pre></details></div><div class='f high'><div class='top'><span class='cellref'>Headcount!D10</span><span class='ttl'>D10 contains #REF!</span></div><div class='meta'><span>broken_reference</span><span>confidence 1.00</span></div><p>D10 reads =D8-#REF!. Excel writes #REF! into a formula when the cells it referred to are deleted, so this calculation has been broken since whenever that happened — and anything downstream of it is wrong too.</p><div class='fix'><strong>Fix:</strong> Work out what the formula was meant to reference and repoint it. Check what depends on this cell before trusting any total that includes it.</div><details><summary>Detail</summary><pre>{
+  &quot;formula&quot;: &quot;=D8-#REF!&quot;
+}</pre></details></div><div class='f high'><div class='top'><span class='cellref'>Margin!E5</span><span class='ttl'>E5 does not match the other formulas in its column</span></div><div class='meta'><span>inconsistent_formula</span><span>confidence 0.90</span></div><p>7 of the 9 formulas in this column follow one pattern, for example E2: =B2*D2. E5 instead reads =B5*D6. Copied formulas should keep the same shape as they move, so a single difference is usually a reference that slipped.</p><div class='fix'><strong>Fix:</strong> Compare E5 with E2. If it should match, copy E2 over it.</div><details><summary>Detail</summary><pre>{
+  &quot;axis&quot;: &quot;column&quot;,
+  &quot;this_formula&quot;: &quot;=B5*D6&quot;,
+  &quot;expected_like&quot;: &quot;=B2*D2&quot;,
+  &quot;expected_at&quot;: &quot;E2&quot;,
+  &quot;matching&quot;: 7,
+  &quot;total_formulas&quot;: 9
+}</pre></details></div><div class='f high'><div class='top'><span class='cellref'>Margin!G8</span><span class='ttl'>G8 holds a typed number where its column holds formulas</span></div><div class='meta'><span>overwritten_formula</span><span>confidence 0.85</span></div><p>7 cells in this column are calculated, such as G2: =E2-F2. G8 contains the typed value 9100. It will not update when its inputs change, and it looks identical to its neighbours on screen.</p><div class='fix'><strong>Fix:</strong> If G8 should be calculated, copy G2 over it. If the typed value is deliberate, move it to a clearly labelled input cell outside the calculated block.</div><details><summary>Detail</summary><pre>{
+  &quot;axis&quot;: &quot;column&quot;,
+  &quot;typed_value&quot;: 9100,
+  &quot;neighbours_calculate&quot;: &quot;=E2-F2&quot;,
+  &quot;neighbour_at&quot;: &quot;G2&quot;,
+  &quot;formulas_in_run&quot;: 7
+}</pre></details></div><div class='f high'><div class='top'><span class='cellref'>Margin!E10, E9</span><span class='ttl'>E10 sums E2:E8 but E9 holds data too</span></div><div class='meta'><span>range_shortfall</span><span>confidence 0.80</span></div><p>E10 reads =SUM(E2:E8). The range ends at row 8, yet E9 immediately below it contains None. A row added under an existing total is not picked up unless the range is extended, and the total keeps looking plausible.</p><div class='fix'><strong>Fix:</strong> Extend the range to row 9, or convert the block to a table so ranges grow with it.</div><details><summary>Detail</summary><pre>{
+  &quot;formula&quot;: &quot;=SUM(E2:E8)&quot;,
+  &quot;range&quot;: &quot;E2:E8&quot;,
+  &quot;first_excluded&quot;: &quot;E9&quot;,
+  &quot;excluded_value&quot;: null
+}</pre></details></div><div class='f medium'><div class='top'><span class='cellref'>Margin!B12</span><span class='ttl'>B12 uses TODAY</span></div><div class='meta'><span>volatile_function</span><span>confidence 0.90</span></div><p>B12 reads =TODAY(). TODAY and NOW change every time the file is opened, so the workbook will not reproduce the same figures tomorrow. Anything printed, emailed or reconciled from it cannot be tied back to the file.</p><div class='fix'><strong>Fix:</strong> For a report that must stay fixed, paste the date or value in once rather than calculating it.</div><details><summary>Detail</summary><pre>{
+  &quot;formula&quot;: &quot;=TODAY()&quot;,
+  &quot;functions&quot;: [
+    &quot;TODAY&quot;
+  ]
+}</pre></details></div><div class='f medium'><div class='top'><span class='cellref'>Headcount!D8, D5</span><span class='ttl'>D8 includes 1 hidden row(s)</span></div><div class='meta'><span>hidden_row_in_range</span><span>confidence 0.85</span></div><p>D8 reads =SUM(D2:D6), and its range covers D5, which are hidden. The figures are in the total but not on the screen, so the total cannot be checked by adding up what you can see. People also hide rows believing that removes them from a sum; with SUM it does not.</p><div class='fix'><strong>Fix:</strong> Unhide the rows, or use SUBTOTAL(109,…), which does skip hidden rows, if excluding them is the intention.</div><details><summary>Detail</summary><pre>{
+  &quot;formula&quot;: &quot;=SUM(D2:D6)&quot;,
+  &quot;hidden_cells&quot;: [
+    &quot;D5&quot;
+  ]
+}</pre></details></div><div class='f medium'><div class='top'><span class='cellref'>Headcount!B7</span><span class='ttl'>Column B mixes text into 5 numbers</span></div><div class='meta'><span>mixed_types</span><span>confidence 0.70</span></div><p>B7 hold text such as &#x27;TBC&#x27; in a column that is otherwise numeric. SUM and AVERAGE skip text silently, so the total is computed over fewer rows than it appears to cover.</p><div class='fix'><strong>Fix:</strong> Replace the text with a number, or move the note to a separate column.</div><details><summary>Detail</summary><pre>{
+  &quot;numeric_cells&quot;: 5,
+  &quot;text_cells&quot;: [
+    &quot;B7=&#x27;TBC&#x27;&quot;
+  ]
+}</pre></details></div><div class='f medium'><div class='top'><span class='cellref'>Margin!C13, B14</span><span class='ttl'>C13 reads B14, which is empty</span></div><div class='meta'><span>empty_reference</span><span>confidence 0.70</span></div><p>C13 reads =E10*B14, but B14 has nothing in it. Excel treats an empty cell as zero, so the calculation produces an answer rather than complaining — which is why this kind of gap survives for months.</p><div class='fix'><strong>Fix:</strong> Either fill B14 in, or point the formula somewhere else.</div><details><summary>Detail</summary><pre>{
+  &quot;formula&quot;: &quot;=E10*B14&quot;,
+  &quot;empty&quot;: [
+    &quot;B14&quot;
+  ]
+}</pre></details></div><div class='f low'><div class='top'><span class='cellref'>Bonus!B2</span><span class='ttl'>0.1 is written into B2</span></div><div class='meta'><span>hardcoded_constant</span><span>confidence 0.60</span></div><p>B2 reads =B3*0.1. The value 0.1 is part of the formula rather than a cell of its own, so when it changes somebody has to find every formula containing it — and will miss one.</p><div class='fix'><strong>Fix:</strong> Put 0.1 in its own labelled cell and reference it, so there is one place to change it.</div><details><summary>Detail</summary><pre>{
+  &quot;constant&quot;: &quot;0.1&quot;,
+  &quot;formula&quot;: &quot;=B3*0.1&quot;,
+  &quot;occurrences&quot;: 1,
+  &quot;column&quot;: &quot;B&quot;
+}</pre></details></div><div class='f low'><div class='top'><span class='cellref'>Margin!I2, I3, I4, I5 +1</span><span class='ttl'>1.18 is written into I2:I9 (8 cells)</span></div><div class='meta'><span>hardcoded_constant</span><span>confidence 0.60</span></div><p>I2 reads =E2*1.18, and 7 more cell(s) in column I carry the same 1.18. The value 1.18 is part of the formula rather than a cell of its own, so when it changes somebody has to find every formula containing it — all 8 of them.</p><div class='fix'><strong>Fix:</strong> Put 1.18 in its own labelled cell and reference it, so there is one place to change it.</div><details><summary>Detail</summary><pre>{
+  &quot;constant&quot;: &quot;1.18&quot;,
+  &quot;formula&quot;: &quot;=E2*1.18&quot;,
+  &quot;occurrences&quot;: 8,
+  &quot;column&quot;: &quot;I&quot;
+}</pre></details></div><h2>Not checked (1)</h2><p class='note'>A check that could not run is not a check that passed.</p><ul class='note'><li>cached_error: the file carries no calculated values, so there is nothing to inspect. Open and save it in Excel first.</li></ul><footer>Generated by SheetLint. Nothing is evaluated and nothing is changed — the workbook is only read.</footer></div></body></html>
