@@ -1,0 +1,130 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Billing review — Northwind Logistics Inc.</title><style>
+:root{--bg:#fbfbfa;--fg:#1b1b19;--muted:#6b6b66;--line:#e3e2dd;--card:#fff;
+--high:#b3261e;--med:#9a6700;--low:#55606e;--ok:#1f6f43;--accent:#1b4965;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;}
+.wrap{max-width:900px;margin:0 auto;padding:40px 24px 80px;}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:17px;margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);font-size:13px;margin-bottom:28px}
+.totals{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 8px}
+.tile{flex:1 1 180px;background:var(--card);border:1px solid var(--line);
+border-radius:10px;padding:14px 16px}
+.tile .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.tile .v{font-size:22px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.f{background:var(--card);border:1px solid var(--line);border-left-width:3px;
+border-radius:8px;padding:16px 18px;margin:12px 0}
+.f.high{border-left-color:var(--high)}.f.medium{border-left-color:var(--med)}
+.f.low{border-left-color:var(--low)}.f.info{border-left-color:var(--line)}
+.f h3{margin:0 0 8px;font-size:15px;font-weight:600}
+.meta{font-size:12px;color:var(--muted);margin-bottom:10px}
+.meta span+span:before{content:"·";margin:0 7px}
+.amt{float:right;font-weight:600;font-variant-numeric:tabular-nums}
+blockquote{margin:10px 0;padding:8px 14px;border-left:2px solid var(--accent);
+background:#f3f6f8;color:#2d3c47;font-size:13.5px;border-radius:0 6px 6px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:600;border-top:2px solid var(--fg);border-bottom:none}
+details{margin-top:10px;font-size:13px}summary{cursor:pointer;color:var(--muted)}
+pre{background:#f4f4f1;border:1px solid var(--line);border-radius:6px;
+padding:10px 12px;overflow:auto;font-size:12px}
+.note{font-size:13px;color:var(--muted)}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);
+font-size:12px;color:var(--muted)}
+@media print{body{background:#fff}.f,.tile{break-inside:avoid}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#1a1a18;--fg:#eceae4;--muted:#9a978f;--line:#33322e;--card:#222220;
+--high:#f2998f;--med:#e3b341;--low:#9aa7b4;--ok:#5ec98a;--accent:#7fb3d3;}
+:root:not([data-theme="light"]) blockquote{background:#23303a;color:#cfe0ea}
+:root:not([data-theme="light"]) pre{background:#1f1f1d}}
+</style></head><body><div class='wrap'><h1>Billing review — Northwind Logistics Inc.</h1><div class='sub'>Prepared for Acme Freight Ltd · 2026-11-28 · 6 invoice(s) · 21 obligation(s) · 13 rule(s) run</div><div class='totals'><div class='tile'><div class='k'>Recoverable</div><div class='v'>59,587.25</div><div class='k'>USD</div></div><div class='tile'><div class='k'>Confidence-weighted</div><div class='v'>48,259.74</div><div class='k'>USD</div></div><div class='tile'><div class='k'>Our exposure</div><div class='v'>87,483.17</div><div class='k'>USD</div></div><div class='tile'><div class='k'>Findings</div><div class='v'>13</div><div class='k'>claims</div></div></div><h2>Summary of claims</h2><table><thead><tr><th>#</th><th>Issue</th><th>Clause</th><th>Invoice</th><th class='n'>Amount (USD)</th></tr></thead><tbody><tr><td>1</td><td>Dry van linehaul: billed 1250 against cap 1100</td><td>§4.2 Rate Card</td><td>INV-2026-0214</td><td class='n'>15,000.00</td></tr><tr><td>2</td><td>Volume rebate of 3% earned but not credited</td><td>§5.4 Volume Rebate</td><td>—</td><td class='n'>14,580.00</td></tr><tr><td>3</td><td>Reefer linehaul: billed 1560 against cap 1420</td><td>§4.2 Rate Card</td><td>INV-2026-0316</td><td class='n'>8,400.00</td></tr><tr><td>4</td><td>Expired surcharge still billed: Fuel surcharge</td><td>§7.1 Fuel Surcharge</td><td>INV-2026-0415</td><td class='n'>4,180.00</td></tr><tr><td>5</td><td>Invoice number INV-2026-0220 submitted 2 times</td><td>—</td><td>INV-2026-0220</td><td class='n'>2,712.50</td></tr><tr><td>6</td><td>Unauthorised surcharge: Security surcharge</td><td>—</td><td>INV-2026-0316</td><td class='n'>1,850.00</td></tr><tr><td>7</td><td>Residential delivery: billed 60 against cap 45.00</td><td>§8.1 Accessorial Table</td><td>INV-2026-0214</td><td class='n'>300.00</td></tr><tr><td>8</td><td>Expedited handling: line total off by 200.00</td><td>—</td><td>INV-2026-0316</td><td class='n'>200.00</td></tr><tr><td>9</td><td>On-time delivery of 94.2% breached the 97% target</td><td>§6.1 Service Levels</td><td>INV-2026-0415</td><td class='n'>5,252.00</td></tr><tr><td>10</td><td>Invoice INV-2026-0117: 2% early-payment discount earned but not taken</td><td>§9.2 Payment Terms</td><td>INV-2026-0117</td><td class='n'>2,627.20</td></tr><tr><td>11</td><td>Monthly technology fee: not on the agreed rate card</td><td>—</td><td>INV-2026-0220</td><td class='n'>2,500.00</td></tr><tr><td>12</td><td>Invoice INV-2026-0316: tax at 10.00%, expected 8.5%</td><td>§11.2 Taxes</td><td>INV-2026-0316</td><td class='n'>1,445.55</td></tr><tr><td>13</td><td>Residential delivery: billed per shipment, contracted per stop</td><td>§8.1 Accessorial Table</td><td>INV-2026-0415</td><td class='n'>540.00</td></tr><tr class='tot'><td></td><td>Total</td><td></td><td></td><td class='n'>59,587.25</td></tr></tbody></table><h2>Detail</h2><div class='f high'><div class='amt'>15,000.00 USD</div><h3>1. Dry van linehaul: billed 1250 against cap 1100</h3><div class='meta'><span>§4.2 Rate Card</span><span>invoice INV-2026-0214</span><span>line L1</span><span>confidence 0.8</span></div><blockquote>- Dry van linehaul (DVL-01): USD 1,100 per tonne</blockquote><p>Invoice INV-2026-0214 charges 1250 per tonne for &#x27;Dry van linehaul&#x27;. The contract caps this at 1100. Overcharge of 150 across 100 units.</p><p><strong>Action:</strong> Request a credit note of 15000.00 USD and ask the vendor to correct the rate card entry before the next billing run.</p><details><summary>Working</summary><pre>{
+  &quot;billed_unit_price&quot;: &quot;1250&quot;,
+  &quot;contract_cap&quot;: &quot;1100&quot;,
+  &quot;qty&quot;: &quot;100&quot;,
+  &quot;overcharge_per_unit&quot;: &quot;150&quot;
+}</pre></details></div><div class='f high'><div class='amt'>14,580.00 USD</div><h3>2. Volume rebate of 3% earned but not credited</h3><div class='meta'><span>§5.4 Volume Rebate</span><span>lines L1, L2</span><span>confidence 0.85</span></div><blockquote>rebate of three percent (3%) on linehaul volumes exceeding 250 tonnes</blockquote><p>Across 6 invoices the qualifying volume reached 390 units / 486000.00 USD, passing the 250 units threshold. That earns 3% (14580.00 USD); only 0.00 has been credited.</p><p><strong>Action:</strong> Invoke the rebate clause in writing and claim 14580.00 USD. Rebates usually have their own claim deadline — check it before the period closes.</p><details><summary>Working</summary><pre>{
+  &quot;qualifying_qty&quot;: &quot;390&quot;,
+  &quot;qualifying_spend&quot;: &quot;486000.00&quot;,
+  &quot;threshold&quot;: &quot;250 units&quot;,
+  &quot;rebate_pct&quot;: &quot;3&quot;,
+  &quot;rebate_earned&quot;: &quot;14580.00&quot;,
+  &quot;rebate_credited&quot;: &quot;0.00&quot;,
+  &quot;invoices&quot;: [
+    &quot;INV-2026-0117&quot;,
+    &quot;INV-2026-0214&quot;,
+    &quot;INV-2026-0220&quot;,
+    &quot;INV-2026-0220&quot;,
+    &quot;INV-2026-0316&quot;,
+    &quot;INV-2026-0415&quot;
+  ]
+}</pre></details></div><div class='f high'><div class='amt'>8,400.00 USD</div><h3>3. Reefer linehaul: billed 1560 against cap 1420</h3><div class='meta'><span>§4.2 Rate Card</span><span>invoice INV-2026-0316</span><span>line L1</span><span>confidence 0.8</span></div><blockquote>- Reefer linehaul (RFL-02): USD 1,420 per tonne</blockquote><p>Invoice INV-2026-0316 charges 1560 per tonne for &#x27;Reefer linehaul&#x27;. The contract caps this at 1420. Overcharge of 140 across 60 units.</p><p><strong>Action:</strong> Request a credit note of 8400.00 USD and ask the vendor to correct the rate card entry before the next billing run.</p><details><summary>Working</summary><pre>{
+  &quot;billed_unit_price&quot;: &quot;1560&quot;,
+  &quot;contract_cap&quot;: &quot;1420&quot;,
+  &quot;qty&quot;: &quot;60&quot;,
+  &quot;overcharge_per_unit&quot;: &quot;140&quot;
+}</pre></details></div><div class='f high'><div class='amt'>4,180.00 USD</div><h3>4. Expired surcharge still billed: Fuel surcharge</h3><div class='meta'><span>§7.1 Fuel Surcharge</span><span>invoice INV-2026-0415</span><span>line L3</span><span>confidence 0.8</span></div><blockquote>A fuel surcharge of up to 4%</blockquote><p>The clause permitting &#x27;Fuel surcharge&#x27; applied only start to 2026-03-31. Invoice INV-2026-0415 is dated 2026-04-15, after that window closed, yet still carries 4180.00.</p><p><strong>Action:</strong> Claim 4180.00 USD and ask the vendor to remove the surcharge from the billing template — it will otherwise recur every cycle.</p><details><summary>Working</summary><pre>{
+  &quot;surcharge_code&quot;: &quot;FUEL&quot;,
+  &quot;permitted_window&quot;: &quot;start to 2026-03-31&quot;,
+  &quot;invoice_date&quot;: &quot;2026-04-15&quot;
+}</pre></details></div><div class='f high'><div class='amt'>2,712.50 USD</div><h3>5. Invoice number INV-2026-0220 submitted 2 times</h3><div class='meta'><span>invoice INV-2026-0220</span></div><p>Invoice number &#x27;INV-2026-0220&#x27; appears 2 times for this vendor. The repeat dated 2026-03-05 totals 2712.50.</p><p><strong>Action:</strong> Block payment and recover 2712.50 USD if already paid.</p><details><summary>Working</summary><pre>{
+  &quot;invoice_number&quot;: &quot;INV-2026-0220&quot;,
+  &quot;occurrences&quot;: [
+    &quot;2026-02-20&quot;,
+    &quot;2026-03-05&quot;
+  ]
+}</pre></details></div><div class='f high'><div class='amt'>1,850.00 USD</div><h3>6. Unauthorised surcharge: Security surcharge</h3><div class='meta'><span>invoice INV-2026-0316</span><span>line L2</span><span>confidence 0.8</span></div><p>Invoice INV-2026-0316 carries 1850.00 for &#x27;Security surcharge&#x27;. No clause in this contract authorises a surcharge of this kind.</p><p><strong>Action:</strong> Dispute the full 1850.00 USD and require written authority for any accessorial before it is billed again.</p><details><summary>Working</summary><pre>{
+  &quot;surcharge_code&quot;: &quot;SECURITY&quot;,
+  &quot;amount&quot;: &quot;1850.00&quot;
+}</pre></details></div><div class='f high'><div class='amt'>300.00 USD</div><h3>7. Residential delivery: billed 60 against cap 45.00</h3><div class='meta'><span>§8.1 Accessorial Table</span><span>invoice INV-2026-0214</span><span>line L3</span><span>confidence 0.8</span></div><blockquote>| Residential delivery | RESI | 45.00 | per stop     |</blockquote><p>Invoice INV-2026-0214 charges 60 per stop for &#x27;Residential delivery&#x27;. The contract caps this at 45.00. Overcharge of 15.00 across 20 units.</p><p><strong>Action:</strong> Request a credit note of 300.00 USD and ask the vendor to correct the rate card entry before the next billing run.</p><details><summary>Working</summary><pre>{
+  &quot;billed_unit_price&quot;: &quot;60&quot;,
+  &quot;contract_cap&quot;: &quot;45.00&quot;,
+  &quot;qty&quot;: &quot;20&quot;,
+  &quot;overcharge_per_unit&quot;: &quot;15.00&quot;
+}</pre></details></div><div class='f high'><div class='amt'>200.00 USD</div><h3>8. Expedited handling: line total off by 200.00</h3><div class='meta'><span>invoice INV-2026-0316</span><span>line L3</span></div><p>Invoice INV-2026-0316 line L3: 3 x 240 is 720.00, but the line reads 920.00.</p><p><strong>Action:</strong> Request a corrected invoice; claim 200.00 USD.</p><details><summary>Working</summary><pre>{
+  &quot;qty&quot;: &quot;3&quot;,
+  &quot;unit_price&quot;: &quot;240&quot;,
+  &quot;expected_amount&quot;: &quot;720.00&quot;,
+  &quot;stated_amount&quot;: &quot;920.00&quot;
+}</pre></details></div><div class='f medium'><div class='amt'>5,252.00 USD</div><h3>9. On-time delivery of 94.2% breached the 97% target</h3><div class='meta'><span>§6.1 Service Levels</span><span>invoice INV-2026-0415</span><span>lines L1, L2</span><span>confidence 0.8</span></div><blockquote>on-time delivery of at least 97%, measured monthly. Where the monthly figure falls below that threshold, the Customer is entitled to a credit of 5%</blockquote><p>Invoice INV-2026-0415 reports on-time delivery of 94.2% against a contractual 97%. The breach entitles us to a 5% credit on 105040.00 USD (5252.00); 0.00 was applied.</p><p><strong>Action:</strong> Claim the 5252.00 USD service credit. Many SLA clauses require the customer to request the credit within a fixed window, so file it now rather than at renewal.</p><details><summary>Working</summary><pre>{
+  &quot;metric&quot;: &quot;on_time_pct&quot;,
+  &quot;observed&quot;: &quot;94.2&quot;,
+  &quot;threshold&quot;: &quot;97&quot;,
+  &quot;credit_pct&quot;: &quot;5&quot;,
+  &quot;credit_owed&quot;: &quot;5252.00&quot;,
+  &quot;credit_applied&quot;: &quot;0.00&quot;
+}</pre></details></div><div class='f medium'><div class='amt'>2,627.20 USD</div><h3>10. Invoice INV-2026-0117: 2% early-payment discount earned but not taken</h3><div class='meta'><span>§9.2 Payment Terms</span><span>invoice INV-2026-0117</span><span>confidence 0.9</span></div><blockquote>2% discount applies if payment is settled within 10 days</blockquote><p>Invoice INV-2026-0117 was paid on 2026-01-25, inside the 10-day window ending 2026-01-27. That earned 2% of 131360.00 (2627.20), of which 0.00 was deducted.</p><p><strong>Action:</strong> Claim 2627.20 USD as a credit, and set the discount to apply automatically in the payment run.</p><details><summary>Working</summary><pre>{
+  &quot;paid_date&quot;: &quot;2026-01-25&quot;,
+  &quot;discount_deadline&quot;: &quot;2026-01-27&quot;,
+  &quot;discount_pct&quot;: &quot;2&quot;,
+  &quot;discount_available&quot;: &quot;2627.20&quot;,
+  &quot;discount_taken&quot;: &quot;0.00&quot;
+}</pre></details></div><div class='f medium'><div class='amt'>2,500.00 USD</div><h3>11. Monthly technology fee: not on the agreed rate card</h3><div class='meta'><span>invoice INV-2026-0220</span><span>line L1</span><span>confidence 0.5</span></div><p>Invoice INV-2026-0220 bills 2500.00 for &#x27;Monthly technology fee&#x27;, which matches no rate-card entry in this contract. Either the work was authorised outside the agreement or the line is mis-coded.</p><p><strong>Action:</strong> Ask the vendor which clause authorises this charge, and have the item added to the rate card at an agreed price if the work is ongoing.</p><details><summary>Working</summary><pre>{
+  &quot;line_amount&quot;: &quot;2500.00&quot;,
+  &quot;rate_card_entries&quot;: 6
+}</pre></details></div><div class='f medium'><div class='amt'>1,445.55 USD</div><h3>12. Invoice INV-2026-0316: tax at 10.00%, expected 8.5%</h3><div class='meta'><span>§11.2 Taxes</span><span>invoice INV-2026-0316</span><span>line L4</span><span>confidence 0.75</span></div><blockquote>sales tax shall be charged at 8.5%</blockquote><p>Tax of 9637.00 on a base of 96370.00 is 10.00%. The contract or governing rate is 8.5%, which gives 8191.45.</p><p><strong>Action:</strong> Claim 1445.55 USD back.</p><details><summary>Working</summary><pre>{
+  &quot;taxable_base&quot;: &quot;96370.00&quot;,
+  &quot;tax_charged&quot;: &quot;9637.00&quot;,
+  &quot;tax_expected&quot;: &quot;8191.45&quot;,
+  &quot;effective_pct&quot;: &quot;10.00&quot;,
+  &quot;expected_pct&quot;: &quot;8.5&quot;,
+  &quot;tolerance_applied&quot;: &quot;40.95725&quot;
+}</pre></details></div><div class='f medium'><div class='amt'>540.00 USD</div><h3>13. Residential delivery: billed per shipment, contracted per stop</h3><div class='meta'><span>§8.1 Accessorial Table</span><span>invoice INV-2026-0415</span><span>line L2</span><span>confidence 0.5</span></div><blockquote>| Residential delivery | RESI | 45.00 | per stop     |</blockquote><p>Invoice INV-2026-0415 bills &#x27;Residential delivery&#x27; per shipment while the contract prices it per stop. No conversion factor is recorded, so the whole line (540.00) needs re-rating before payment.</p><p><strong>Action:</strong> Ask the vendor to restate the line on the contracted basis, then re-run this audit.</p><details><summary>Working</summary><pre>{
+  &quot;billed_uom&quot;: &quot;shipment&quot;,
+  &quot;contract_uom&quot;: &quot;stop&quot;
+}</pre></details></div><h2>Our own exposure</h2><p class='note'>Not claims against the vendor — commitments and deadlines on our side that cost money if ignored.</p><div class='f high'><h3>Notice window for Northwind Logistics Inc. closed 56 days ago</h3><div class='meta'><span>§12.3 Term and Renewal</span><span>confidence 0.9</span></div><blockquote>not less than ninety (90) days&#x27; written notice</blockquote><p>The contract requires 90 days&#x27; written notice before the term ends on 2026-12-31, so notice had to be served by 2026-10-02. Today is 2026-11-27 — the window has closed and the agreement auto-renews, committing roughly 1,551,608.92 USD to another term at the current run-rate. That is a commitment, not a loss, so nothing is claimed for it here; the cost is that any leakage found in this report now repeats for a further term unless the rate card is corrected.</p><p><strong>Action:</strong> Check whether the vendor will accept late notice as a commercial courtesy; if not, use the renewal to renegotiate rather than simply absorbing another term.</p><details><summary>Working</summary><pre>{
+  &quot;term_end&quot;: &quot;2026-12-31&quot;,
+  &quot;notice_days&quot;: 90,
+  &quot;notice_deadline&quot;: &quot;2026-10-02&quot;,
+  &quot;auto_renews&quot;: true,
+  &quot;committed_value_next_term&quot;: &quot;1551608.92&quot;
+}</pre></details></div><div class='f medium'><div class='amt'>87,483.17 USD</div><h3>On pace to miss the minimum commitment by 87,483.17 USD</h3><div class='meta'><span>§9.3 Minimum Volume Commitment</span><span>confidence 0.8</span></div><blockquote>minimum annual spend of USD 650,000</blockquote><p>The contract commits us to 650,000.00 USD over annual. 90% of the period has elapsed and 510,118.00 has been invoiced, which projects to 562,516.83 by the end of the term — 87,483.17 short.</p><p><strong>Action:</strong> Either redirect spend to this vendor before the period closes or open a renegotiation — a shortfall is far cheaper to fix before it is invoiced as a true-up.</p><details><summary>Working</summary><pre>{
+  &quot;commitment&quot;: &quot;650000&quot;,
+  &quot;spend_to_date&quot;: &quot;510118.00&quot;,
+  &quot;period_elapsed_pct&quot;: &quot;90&quot;,
+  &quot;projected_spend&quot;: &quot;562516.83&quot;,
+  &quot;shortfall&quot;: &quot;87483.17&quot;,
+  &quot;invoices_counted&quot;: 6
+}</pre></details></div><h2>Not claimed</h2><p class='note'>Excluded from the total: already covered by a stronger claim above, or in the vendor's favour. Listed so the review is complete rather than flattering.</p><ul><li>Dry van linehaul: price rose 13.64% against a 5% cap <span class='note'>(§4.5 Annual Adjustment)</span></li><li>Reefer linehaul: price rose 9.86% against a 5% cap <span class='note'>(§4.5 Annual Adjustment)</span></li><li>Monthly technology fee: not on the agreed rate card <span class='note'>(off_rate_card)</span></li></ul><h2>Not checked</h2><p class='note'>No clause was found for these checks, so nothing was verified. A missing clause is not a clean result.</p><ul><li class='note'>price_freeze: contract has no price_freeze clause</li></ul><footer>Generated by ClauseLedger. Every figure traces to a contract clause and an invoice line; the working is shown so it can be checked rather than taken on trust.</footer></div></body></html>

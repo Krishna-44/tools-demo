@@ -1,0 +1,174 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>RxAudit — Medicorp Healthcare Pvt Ltd</title><style>
+:root{--bg:#fbfbfa;--panel:#fff;--fg:#1b1b19;--muted:#6b6b66;--line:#e3e2dd;
+--high:#b3261e;--med:#9a6700;--low:#55606e;--info:#8b8b85;--accent:#1b4965;
+--compliance:#7b1fa2;--margin:#0b6b5f;--data:#55606e;--code:#f4f4f1;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--bg:#1a1a18;--panel:#222220;--fg:#eceae4;--muted:#9a978f;--line:#33322e;
+--high:#f2998f;--med:#e3b341;--low:#9aa7b4;--info:#6f6e68;--accent:#7fb3d3;
+--compliance:#d4a0e8;--margin:#5ec9b4;--data:#9aa7b4;--code:#1f1f1d;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:25px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:16px;margin:36px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:12px;margin-bottom:20px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+padding:12px 14px}
+.tile .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.tile .v{font-size:22px;font-weight:650;margin-top:3px;font-variant-numeric:tabular-nums}
+.tile .u{font-size:11px;color:var(--muted)}
+.f{background:var(--panel);border:1px solid var(--line);border-left-width:3px;
+border-radius:8px;padding:13px 15px;margin-bottom:10px}
+.f.high{border-left-color:var(--high)}.f.medium{border-left-color:var(--med)}
+.f.low{border-left-color:var(--low)}.f.info{border-left-color:var(--info);opacity:.82}
+.f.cat-compliance{border-left-color:var(--compliance)}
+.f.cat-margin{border-left-color:var(--margin)}
+.f.cat-data{border-left-color:var(--data)}
+.f .top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.f .ttl{font-weight:600;flex:1;min-width:220px}
+.f .amt{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meta{font-size:11.5px;color:var(--muted);margin-top:5px}
+.meta span+span:before{content:"·";margin:0 6px}
+.f p{margin:8px 0 0;font-size:13.5px}
+details{margin-top:8px;font-size:12px}summary{cursor:pointer;color:var(--muted)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;
+padding:9px 11px;overflow:auto;font-size:11.5px;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:650;border-top:2px solid var(--fg);border-bottom:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:12px;color:var(--muted)}
+@media print{body{background:#fff}.f,.tile{break-inside:avoid}}
+</style></head><body><div class='wrap'><h1>Purchase audit — Medicorp Healthcare Pvt Ltd</h1><div class='sub'>Prepared for Shree Medical Agencies · 2026-11-28 · 5 invoice(s) · 15 line(s) · 7 product(s) in master · 21 check(s) run</div><div class='tiles'><div class='tile'><div class='k'>Recoverable</div><div class='v'>6,867.18</div><div class='u'>INR, claim by debit note</div></div><div class='tile'><div class='k'>Confidence-weighted</div><div class='v'>6,851.09</div><div class='u'>INR</div></div><div class='tile'><div class='k'>Margin at risk</div><div class='v'>694.00</div><div class='u'>INR, not claimable</div></div><div class='tile'><div class='k'>Compliance</div><div class='v'>2</div><div class='u'>breach(es) to review</div></div></div><h2>Claim from the supplier</h2><table><thead><tr><th>#</th><th>Invoice</th><th>Item</th><th>Issue</th><th class='n'>Amount (INR)</th></tr></thead><tbody><tr><td>1</td><td>MC/26-27/001</td><td>—</td><td>Invoice number MC/26-27/001 received 2 times</td><td class='n'>2,801.41</td></tr><tr><td>2</td><td>MC/26-27/027</td><td>INSGL</td><td>Insulin Glargine 100IU/mL batch INS/2607: billed 660.00 against an agreed 563.0400</td><td class='n'>969.60</td></tr><tr><td>3</td><td>MC/26-27/027</td><td>INSGL</td><td>Insulin Glargine 100IU/mL batch INS/2607: 10+1 scheme short by 1 unit</td><td class='n'>570.00</td></tr><tr><td>4</td><td>MC/26-27/027</td><td>MET500</td><td>Metformin 500mg Tablets batch MET/2604: 15.0 months&#x27; shelf life, 15% discount not applied</td><td class='n'>473.63</td></tr><tr><td>5</td><td>—</td><td>MET500</td><td>Metformin 500mg Tablets RET-0041: 450.00 credit outstanding</td><td class='n'>450.00</td></tr><tr><td>6</td><td>MC/26-27/027</td><td>MET500</td><td>Metformin 500mg Tablets batch MET/2604: billed 17.90 against an agreed 15.8976</td><td class='n'>400.48</td></tr><tr><td>7</td><td>MC/26-27/027</td><td>CEF1G</td><td>Ceftriaxone 1g Injection batch CEF/2606: 3.9 months&#x27; shelf life, 15% discount not applied</td><td class='n'>381.21</td></tr><tr><td>8</td><td>MC/26-27/027</td><td>INSGL</td><td>Insulin Glargine 100IU/mL batch INS/2607: 5% trade discount against 10% agreed</td><td class='n'>330.00</td></tr><tr><td>9</td><td>MC/26-27/027</td><td>CEF1G</td><td>Ceftriaxone 1g Injection batch CEF/2606: tax at 18%, master says 12%</td><td class='n'>152.49</td></tr><tr><td>10</td><td>MC/26-27/014</td><td>VITD60</td><td>Cholecalciferol 60000 IU batch VIT/2602: 6% trade discount against 10% agreed</td><td class='n'>90.09</td></tr><tr><td>11</td><td>MC/26-27/014</td><td>AMX500</td><td>Amoxicillin 500mg Capsules batch AMX/2605: 5+1 scheme short by 1 unit</td><td class='n'>47.71</td></tr><tr><td>12</td><td>MC/26-27/041</td><td>PCM650</td><td>Paracetamol 650mg Tablets batch PCM/2607: line total off by 40.25</td><td class='n'>40.25</td></tr><tr><td>13</td><td>MC/26-27/041</td><td>PCM650</td><td>Paracetamol 650mg Tablets batch PCM/2608: tax of 258.34 implies a base of 2152.83, not 1898.77</td><td class='n'>30.49</td></tr><tr><td>14</td><td>MC/26-27/041</td><td>ORS200</td><td>ORS Sachet 21.8g: tax includes the 5 free unit(s)</td><td class='n'>3.22</td></tr><tr><td>15</td><td>MC/26-27/027</td><td>INSGL</td><td>Insulin Glargine 100IU/mL batch INS/2607: 0% cash discount against 2% agreed</td><td class='n'>125.40</td></tr><tr><td>16</td><td>MC/26-27/041</td><td>—</td><td>Invoice MC/26-27/041: round-off of 1.20</td><td class='n'>1.20</td></tr><tr class='tot'><td></td><td></td><td></td><td>Total</td><td class='n'>6,867.18</td></tr></tbody></table><div class='f high cat-recoverable'><div class='top'><span class='ttl'>1. Invoice number MC/26-27/001 received 2 times</span><span class='amt'>2,801.41 INR</span></div><div class='meta'><span>invoice MC/26-27/001</span><span><code>duplicate_invoice</code></span></div><p>Invoice number &#x27;MC/26-27/001&#x27; appears 2 times for Medicorp Healthcare Pvt Ltd. The repeat dated 2026-09-28 totals 2801.41.</p><p><strong>Action:</strong> Block payment, and recover 2801.41 INR if it has already gone out.</p><details><summary>Calculation</summary><pre>{
+  &quot;invoice_number&quot;: &quot;MC/26-27/001&quot;,
+  &quot;occurrences&quot;: [
+    &quot;2026-09-12&quot;,
+    &quot;2026-09-28&quot;
+  ]
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>2. Insulin Glargine 100IU/mL batch INS/2607: billed 660.00 against an agreed 563.0400</span><span class='amt'>969.60 INR</span></div><div class='meta'><span>invoice MC/26-27/027</span><span>INSGL</span><span>batch INS/2607</span><span>line L3</span><span><code>pts_basis</code></span></div><p>Terms agree a rate of PTS less 8%. PTS is 612.00, so the rate should be 563.0400; invoice MC/26-27/027 bills 660.00, 96.9600 more across 10 units.</p><p><strong>Action:</strong> Claim 969.60 INR and have the rate corrected before the next order.</p><details><summary>Calculation</summary><pre>{
+  &quot;pts&quot;: &quot;612.00&quot;,
+  &quot;agreed_discount_pct&quot;: &quot;8&quot;,
+  &quot;agreed_rate&quot;: &quot;563.0400&quot;,
+  &quot;billed_rate&quot;: &quot;660.00&quot;,
+  &quot;excess_per_unit&quot;: &quot;96.9600&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>3. Insulin Glargine 100IU/mL batch INS/2607: 10+1 scheme short by 1 unit</span><span class='amt'>570.00 INR</span></div><div class='meta'><span>invoice MC/26-27/027</span><span>INSGL</span><span>batch INS/2607</span><span>line L3</span><span><code>scheme_shortfall</code></span></div><p>10 units billed under a 10+1 scheme earns 1 free; invoice MC/26-27/027 supplied 0. The 1 unit missing raise landed cost from 570.0000 to 627.0000 each — the rate column is unchanged, so nothing on the invoice shows this.</p><p><strong>Action:</strong> Claim 570.00 INR, or the 1 unit in the next despatch. Check the supplier&#x27;s other invoices for the same period: a scheme short once is usually a scheme set up wrongly, not a picking error.</p><details><summary>Calculation</summary><pre>{
+  &quot;scheme&quot;: &quot;10+1&quot;,
+  &quot;qty_billed&quot;: &quot;10&quot;,
+  &quot;free_entitled&quot;: &quot;1.00&quot;,
+  &quot;free_received&quot;: &quot;0&quot;,
+  &quot;free_missing&quot;: &quot;1.00&quot;,
+  &quot;landed_expected&quot;: &quot;570.0000&quot;,
+  &quot;landed_actual&quot;: &quot;627.0000&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>4. Metformin 500mg Tablets batch MET/2604: 15.0 months&#x27; shelf life, 15% discount not applied</span><span class='amt'>473.63 INR</span></div><div class='meta'><span>invoice MC/26-27/027</span><span>MET500</span><span>batch MET/2604</span><span>line L1</span><span><code>short_expiry</code></span></div><p>Batch MET/2604 expires 2028-01-31, leaving 15.0 months from 2026-10-31 against the 18 months terms require. Stock accepted short earns a 15% discount, which on 3157.56 is 473.63.</p><p><strong>Action:</strong> Claim 473.63 INR, and sell this batch before longer-dated stock of the same product.</p><details><summary>Calculation</summary><pre>{
+  &quot;expiry&quot;: &quot;2028-01-31&quot;,
+  &quot;months_remaining&quot;: &quot;15.0&quot;,
+  &quot;months_required&quot;: &quot;18&quot;,
+  &quot;discount_pct&quot;: &quot;15&quot;,
+  &quot;line_value&quot;: &quot;3157.56&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>5. Metformin 500mg Tablets RET-0041: 450.00 credit outstanding</span><span class='amt'>450.00 INR</span></div><div class='meta'><span>MET500</span><span>batch MET/2401</span><span><code>expiry_return_credit</code></span></div><p>30 unit(s) returned with a claimed value of 450.00. Terms credit 100%, which is 450.00; 0 has been received. Returned 2026-08-20, 99 days ago.</p><p><strong>Action:</strong> Chase 450.00 INR. Expiry credits usually have their own claim window, so check it before the next settlement rather than at year end.</p><details><summary>Calculation</summary><pre>{
+  &quot;return_id&quot;: &quot;RET-0041&quot;,
+  &quot;qty&quot;: &quot;30&quot;,
+  &quot;claimed_value&quot;: &quot;450.00&quot;,
+  &quot;credit_pct&quot;: &quot;100&quot;,
+  &quot;credit_due&quot;: &quot;450.00&quot;,
+  &quot;credit_received&quot;: &quot;0&quot;,
+  &quot;returned_on&quot;: &quot;2026-08-20&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>6. Metformin 500mg Tablets batch MET/2604: billed 17.90 against an agreed 15.8976</span><span class='amt'>400.48 INR</span></div><div class='meta'><span>invoice MC/26-27/027</span><span>MET500</span><span>batch MET/2604</span><span>line L1</span><span><code>pts_basis</code></span></div><p>Terms agree a rate of PTS less 8%. PTS is 17.28, so the rate should be 15.8976; invoice MC/26-27/027 bills 17.90, 2.0024 more across 200 units.</p><p><strong>Action:</strong> Claim 400.48 INR and have the rate corrected before the next order.</p><details><summary>Calculation</summary><pre>{
+  &quot;pts&quot;: &quot;17.28&quot;,
+  &quot;agreed_discount_pct&quot;: &quot;8&quot;,
+  &quot;agreed_rate&quot;: &quot;15.8976&quot;,
+  &quot;billed_rate&quot;: &quot;17.90&quot;,
+  &quot;excess_per_unit&quot;: &quot;2.0024&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>7. Ceftriaxone 1g Injection batch CEF/2606: 3.9 months&#x27; shelf life, 15% discount not applied</span><span class='amt'>381.21 INR</span></div><div class='meta'><span>invoice MC/26-27/027</span><span>CEF1G</span><span>batch CEF/2606</span><span>line L2</span><span><code>short_expiry</code></span></div><p>Batch CEF/2606 expires 2027-02-28, leaving 3.9 months from 2026-10-31 against the 18 months terms require. Stock accepted short earns a 15% discount, which on 2541.43 is 381.21.</p><p><strong>Action:</strong> Claim 381.21 INR, and sell this batch before longer-dated stock of the same product.</p><details><summary>Calculation</summary><pre>{
+  &quot;expiry&quot;: &quot;2027-02-28&quot;,
+  &quot;months_remaining&quot;: &quot;3.9&quot;,
+  &quot;months_required&quot;: &quot;18&quot;,
+  &quot;discount_pct&quot;: &quot;15&quot;,
+  &quot;line_value&quot;: &quot;2541.43&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>8. Insulin Glargine 100IU/mL batch INS/2607: 5% trade discount against 10% agreed</span><span class='amt'>330.00 INR</span></div><div class='meta'><span>invoice MC/26-27/027</span><span>INSGL</span><span>batch INS/2607</span><span>line L3</span><span><code>trade_discount</code></span></div><p>Invoice MC/26-27/027 applies 5% to a gross of 6600.00. The agreed rate is 10%, a shortfall of 5 percentage points.</p><p><strong>Action:</strong> Claim 330.00 INR and have the discount corrected in the supplier&#x27;s master, not just on this invoice.</p><details><summary>Calculation</summary><pre>{
+  &quot;gross&quot;: &quot;6600.00&quot;,
+  &quot;discount_billed_pct&quot;: &quot;5&quot;,
+  &quot;discount_agreed_pct&quot;: &quot;10&quot;,
+  &quot;shortfall_pct&quot;: &quot;5&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>9. Ceftriaxone 1g Injection batch CEF/2606: tax at 18%, master says 12%</span><span class='amt'>152.49 INR</span></div><div class='meta'><span>invoice MC/26-27/027</span><span>CEF1G</span><span>batch CEF/2606</span><span>line L2</span><span>confidence 0.9</span><span><code>gst_rate</code></span></div><p>Invoice MC/26-27/027 applies 18% to a taxable value of 2541.43, giving 457.46. The master records 12% for 3004, which gives 304.97.</p><p><strong>Action:</strong> Ask for a corrected invoice and claim 152.49 INR.</p><details><summary>Calculation</summary><pre>{
+  &quot;taxable_value&quot;: &quot;2541.43&quot;,
+  &quot;rate_billed_pct&quot;: &quot;18&quot;,
+  &quot;rate_master_pct&quot;: &quot;12&quot;,
+  &quot;tax_charged&quot;: &quot;457.46&quot;,
+  &quot;tax_expected&quot;: &quot;304.97&quot;,
+  &quot;hsn_invoice&quot;: &quot;3004&quot;,
+  &quot;hsn_master&quot;: &quot;3004&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>10. Cholecalciferol 60000 IU batch VIT/2602: 6% trade discount against 10% agreed</span><span class='amt'>90.09 INR</span></div><div class='meta'><span>invoice MC/26-27/014</span><span>VITD60</span><span>batch VIT/2602</span><span>line L2</span><span><code>trade_discount</code></span></div><p>Invoice MC/26-27/014 applies 6% to a gross of 2252.16. The agreed rate is 10%, a shortfall of 4 percentage points.</p><p><strong>Action:</strong> Claim 90.09 INR and have the discount corrected in the supplier&#x27;s master, not just on this invoice.</p><details><summary>Calculation</summary><pre>{
+  &quot;gross&quot;: &quot;2252.16&quot;,
+  &quot;discount_billed_pct&quot;: &quot;6&quot;,
+  &quot;discount_agreed_pct&quot;: &quot;10&quot;,
+  &quot;shortfall_pct&quot;: &quot;4&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>11. Amoxicillin 500mg Capsules batch AMX/2605: 5+1 scheme short by 1 unit</span><span class='amt'>47.71 INR</span></div><div class='meta'><span>invoice MC/26-27/014</span><span>AMX500</span><span>batch AMX/2605</span><span>line L1</span><span><code>scheme_shortfall</code></span></div><p>50 units billed under a 5+1 scheme earns 10 free; invoice MC/26-27/014 supplied 9. The 1 unit missing raise landed cost from 47.7127 to 48.5214 each — the rate column is unchanged, so nothing on the invoice shows this.</p><p><strong>Action:</strong> Claim 47.71 INR, or the 1 unit in the next despatch. Check the supplier&#x27;s other invoices for the same period: a scheme short once is usually a scheme set up wrongly, not a picking error.</p><details><summary>Calculation</summary><pre>{
+  &quot;scheme&quot;: &quot;5+1&quot;,
+  &quot;qty_billed&quot;: &quot;50&quot;,
+  &quot;free_entitled&quot;: &quot;10.00&quot;,
+  &quot;free_received&quot;: &quot;9&quot;,
+  &quot;free_missing&quot;: &quot;1.00&quot;,
+  &quot;landed_expected&quot;: &quot;47.7127&quot;,
+  &quot;landed_actual&quot;: &quot;48.5214&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>12. Paracetamol 650mg Tablets batch PCM/2607: line total off by 40.25</span><span class='amt'>40.25 INR</span></div><div class='meta'><span>invoice MC/26-27/041</span><span>PCM650</span><span>batch PCM/2607</span><span>line L4</span><span><code>line_math</code></span></div><p>20 x 21.5280, less 10% trade and 2% cash discount, is 379.75. Invoice MC/26-27/041 states 420.00.</p><p><strong>Action:</strong> Request a corrected invoice; claim 40.25 INR.</p><details><summary>Calculation</summary><pre>{
+  &quot;qty_billed&quot;: &quot;20&quot;,
+  &quot;rate&quot;: &quot;21.5280&quot;,
+  &quot;trade_discount_pct&quot;: &quot;10&quot;,
+  &quot;cash_discount_pct&quot;: &quot;2&quot;,
+  &quot;expected_amount&quot;: &quot;379.75&quot;,
+  &quot;stated_amount&quot;: &quot;420.00&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>13. Paracetamol 650mg Tablets batch PCM/2608: tax of 258.34 implies a base of 2152.83, not 1898.77</span><span class='amt'>30.49 INR</span></div><div class='meta'><span>invoice MC/26-27/041</span><span>PCM650</span><span>batch PCM/2608</span><span>line L1</span><span><code>gst_base</code></span></div><p>At 12% the taxable value should be 1898.77 (after 10% trade and 2% cash discount), giving 227.85. Invoice MC/26-27/041 charges 258.34, which works back to a base of 2152.83 — the gross, before any discount. Input credit claimed on an inflated base is the real exposure here, not the overpayment.</p><p><strong>Action:</strong> Ask for a corrected invoice before this is filed. Correcting the tax after the credit has been claimed is considerably more work than rejecting the invoice now.</p><details><summary>Calculation</summary><pre>{
+  &quot;taxable_value_correct&quot;: &quot;1898.77&quot;,
+  &quot;implied_base&quot;: &quot;2152.83&quot;,
+  &quot;likely_base_used&quot;: &quot;gross, before any discount&quot;,
+  &quot;tax_charged&quot;: &quot;258.34&quot;,
+  &quot;tax_expected&quot;: &quot;227.85&quot;,
+  &quot;rate_pct&quot;: &quot;12&quot;
+}</pre></details></div><div class='f high cat-recoverable'><div class='top'><span class='ttl'>14. ORS Sachet 21.8g: tax includes the 5 free unit(s)</span><span class='amt'>3.22 INR</span></div><div class='meta'><span>invoice MC/26-27/041</span><span>ORS200</span><span>line L2</span><span>confidence 0.85</span><span><code>free_goods_tax</code></span></div><p>The tax of 35.35 on invoice MC/26-27/041 matches a base of all 55 units, including the 5 supplied free. Free units carry no consideration, so the correct tax on the 50 billed units is 32.13 — a difference of 3.22.</p><p><strong>Action:</strong> Claim 3.22 INR and reject the invoice for correction. Credit claimed on free goods is the kind of error that is found later rather than sooner.</p><details><summary>Calculation</summary><pre>{
+  &quot;qty_billed&quot;: &quot;50&quot;,
+  &quot;qty_free&quot;: &quot;5&quot;,
+  &quot;tax_charged&quot;: &quot;35.35&quot;,
+  &quot;tax_correct&quot;: &quot;32.13&quot;,
+  &quot;tax_if_free_included&quot;: &quot;35.35&quot;
+}</pre></details></div><div class='f medium cat-recoverable'><div class='top'><span class='ttl'>15. Insulin Glargine 100IU/mL batch INS/2607: 0% cash discount against 2% agreed</span><span class='amt'>125.40 INR</span></div><div class='meta'><span>invoice MC/26-27/027</span><span>INSGL</span><span>batch INS/2607</span><span>line L3</span><span><code>cash_discount</code></span></div><p>The agreed cash discount is 2% of the post-trade-discount value (6270.00); invoice MC/26-27/027 applies 0%.</p><p><strong>Action:</strong> Claim 125.40 INR. If the discount is conditional on payment terms, confirm the invoice was paid within them before claiming.</p><details><summary>Calculation</summary><pre>{
+  &quot;base_after_trade_discount&quot;: &quot;6270.00&quot;,
+  &quot;cash_discount_billed_pct&quot;: &quot;0&quot;,
+  &quot;cash_discount_agreed_pct&quot;: &quot;2&quot;
+}</pre></details></div><div class='f low cat-recoverable'><div class='top'><span class='ttl'>16. Invoice MC/26-27/041: round-off of 1.20</span><span class='amt'>1.20 INR</span></div><div class='meta'><span>invoice MC/26-27/041</span><span>confidence 0.7</span><span><code>round_off</code></span></div><p>Rounding to the nearest rupee cannot exceed 0.50 in either direction. Invoice MC/26-27/041 carries 1.20, so something else is being absorbed into that line.</p><p><strong>Action:</strong> Small on one invoice; worth asking about if it recurs, since a systematic round-off is a price increase nobody negotiated.</p><details><summary>Calculation</summary><pre>{
+  &quot;round_off&quot;: &quot;1.20&quot;,
+  &quot;limit&quot;: &quot;0.50&quot;
+}</pre></details></div><h2>Compliance — not a negotiation (2)</h2><p class='note'>Statutory matters. These reach a different person and are never netted off against a commercial claim.</p><div class='f high cat-compliance'><div class='top'><span class='ttl'>Metformin 500mg Tablets batch MET/2604: billed 17.90 above the 17.50 ceiling</span><span class='amt'>80.00 INR</span></div><div class='meta'><span>invoice MC/26-27/027</span><span>MET500</span><span>batch MET/2604</span><span>line L1</span><span>confidence 0.9</span><span><code>dpco_ceiling</code></span></div><p>Metformin 500mg Tablets is recorded as a scheduled formulation with a notified ceiling of 17.50 per unit. Invoice MC/26-27/027 bills 17.90, which is 0.4000 above it across 200 units.</p><p><strong>Action:</strong> Raise this with the supplier in writing and with your own compliance contact before the stock is sold on. A ceiling breach travels down the chain with the goods, and the ceiling in the master should be re-checked against the current notification before acting.</p><details><summary>Calculation</summary><pre>{
+  &quot;billed_rate&quot;: &quot;17.90&quot;,
+  &quot;ceiling&quot;: &quot;17.50&quot;,
+  &quot;excess_per_unit&quot;: &quot;0.4000&quot;,
+  &quot;qty_billed&quot;: &quot;200&quot;,
+  &quot;product&quot;: &quot;Metformin 500mg Tablets&quot;
+}</pre></details></div><div class='f medium cat-compliance'><div class='top'><span class='ttl'>Freight: taxed at 5% against 12% on the goods</span><span class='amt'>35.00 INR</span></div><div class='meta'><span>invoice MC/26-27/041</span><span>line L6</span><span>confidence 0.7</span><span><code>freight_tax</code></span></div><p>Invoice MC/26-27/041 taxes &#x27;Freight&#x27; (500.00) at 5%, while the goods on the same invoice are taxed at 12%. A charge incidental to the supply generally follows the rate of the supply, which would give 60.00 rather than 25.00.</p><p><strong>Action:</strong> Query the rate on the charge line. Confirm the treatment with whoever files the return before adjusting the credit — the composite-supply question is fact-specific.</p><details><summary>Calculation</summary><pre>{
+  &quot;charge_base&quot;: &quot;500.00&quot;,
+  &quot;charge_rate_pct&quot;: &quot;5&quot;,
+  &quot;goods_rate_pct&quot;: &quot;12&quot;,
+  &quot;tax_charged&quot;: &quot;25.00&quot;,
+  &quot;tax_expected&quot;: &quot;60.00&quot;
+}</pre></details></div><h2>Margin at risk on sale (1)</h2><p class='note'>No money to claim back — margin that will be lost on sale unless the purchase price changes. Reported apart from the debit note and never added to it.</p><div class='f medium cat-margin'><div class='top'><span class='ttl'>Insulin Glargine 100IU/mL batch INS/2607: 7.79% margin against an 18% floor</span><span class='amt'>694.00 INR</span></div><div class='meta'><span>invoice MC/26-27/027</span><span>INSGL</span><span>batch INS/2607</span><span>line L3</span><span><code>margin_floor</code></span></div><p>Landed cost is 627.0000 per unit and PTR is 680.00, a margin of 7.79%. The agreed floor is 18%, which needs a landed cost of 557.6000 or better — 694.00 INR across the 10 units received.</p><p><strong>Action:</strong> Ask for the gap as a rate reduction or a larger scheme. Quantified per unit it is a small number, which is why it survives: 69.4000 a unit, every order.</p><details><summary>Calculation</summary><pre>{
+  &quot;landed_per_unit&quot;: &quot;627.0000&quot;,
+  &quot;ptr&quot;: &quot;680.00&quot;,
+  &quot;margin_pct&quot;: &quot;7.7941&quot;,
+  &quot;floor_pct&quot;: &quot;18&quot;,
+  &quot;landed_needed&quot;: &quot;557.6000&quot;
+}</pre></details></div><h2>Data to correct first (2)</h2><p class='note'>Nothing is being claimed. These lines could not be checked properly, so they are unaudited rather than clean.</p><div class='f medium cat-data'><div class='top'><span class='ttl'>ORS Sachet 21.8g: no batch number or expiry date</span></div><div class='meta'><span>invoice MC/26-27/041</span><span>ORS200</span><span>line L2</span><span><code>traceability</code></span></div><p>Invoice MC/26-27/041 bills 50 of &#x27;ORS Sachet 21.8g&#x27; (642.66) without a batch number or expiry date. The stock cannot be traced for a recall or claimed on expiry, and the shelf-life checks could not run against this line.</p><p><strong>Action:</strong> Ask for a corrected invoice before the goods are put away. Reconstructing batch numbers from a shelf afterwards is guesswork.</p><details><summary>Calculation</summary><pre>{
+  &quot;missing&quot;: [
+    &quot;batch number&quot;,
+    &quot;expiry date&quot;
+  ],
+  &quot;line_value&quot;: &quot;642.66&quot;
+}</pre></details></div><div class='f low cat-data'><div class='top'><span class='ttl'>Cetirizine 10mg Tablets batch CTZ/2601: not in the product master</span></div><div class='meta'><span>invoice MC/26-27/041</span><span>CTZ10</span><span>batch CTZ/2601</span><span>line L5</span><span><code>unknown_product</code></span></div><p>Invoice MC/26-27/041 bills 60 of &#x27;Cetirizine 10mg Tablets&#x27; at 8.50, and the code CTZ10 matches nothing in the master. No ladder, ceiling or tax check ran against this line.</p><p><strong>Action:</strong> Add the pack to the master with its printed MRP, PTR, PTS, HSN and tax rate, then re-run — this line is currently unaudited rather than clean.</p><details><summary>Calculation</summary><pre>{
+  &quot;product_code&quot;: &quot;CTZ10&quot;,
+  &quot;line_value&quot;: &quot;449.82&quot;
+}</pre></details></div><h2>Not counted (2)</h2><p class='note'>Excluded from the totals: already covered by a stronger claim above, or in the supplier&#x27;s favour. Listed so the audit is complete rather than flattering.</p><div class='f info cat-informational'><div class='top'><span class='ttl'>Insulin Glargine 100IU/mL batch INS/2607: landed 627.0000 against PTS 612.00</span></div><div class='meta'><span>invoice MC/26-27/027</span><span>INSGL</span><span>batch INS/2607</span><span>line L3</span><span><code>landed_above_pts</code></span></div></div><div class='f info cat-informational'><div class='top'><span class='ttl'>ORS Sachet 21.8g: tax of 35.35 implies a base of 707.00, not 642.66</span></div><div class='meta'><span>invoice MC/26-27/041</span><span>ORS200</span><span>line L2</span><span><code>gst_base</code></span></div></div><footer>Prepared with RxAudit. Every figure traces to an invoice line and to the product master or the agreed terms. Statutory rates and ceiling prices are those recorded in the master and should be confirmed against the current notification before the compliance items are acted on.</footer></div></body></html>

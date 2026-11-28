@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three audit tools</title>
+<meta name="description" content="Three open-source tools that audit what contracts promise against what suppliers actually bill.">
+<style>
+:root{
+  --bg:#fbfbfa; --panel:#fff; --fg:#1b1b19; --muted:#6b6b66; --line:#e3e2dd;
+  --accent:#1b4965; --accent-fg:#fff; --code:#f4f4f1; --rule:#b3261e;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1a18; --panel:#222220; --fg:#eceae4; --muted:#9a978f; --line:#33322e;
+  --accent:#7fb3d3; --accent-fg:#10232e; --code:#1f1f1d; --rule:#f2998f;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:64px 16px 96px}
+h1{font-size:34px;line-height:1.15;margin:0 0 14px;letter-spacing:-.02em}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
+  margin:56px 0 16px;font-weight:650}
+.lede{font-size:18px;line-height:1.5;color:var(--fg);margin:0 0 10px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 8px}
+
+.gap{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:4px 18px 10px;margin:28px 0 0}
+table.gap-t{width:100%;border-collapse:collapse;font-size:14px}
+table.gap-t th,table.gap-t td{text-align:left;padding:10px 8px;
+  border-bottom:1px solid var(--line)}
+table.gap-t th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);font-weight:650}
+table.gap-t tr:last-child td{border-bottom:none}
+.no{color:var(--rule);font-weight:650}
+.yes{color:var(--muted)}
+.pull{margin:22px 0 0;padding:12px 16px;border-left:2px solid var(--accent);
+  background:var(--code);border-radius:0 8px 8px 0;font-size:14.5px;
+  color:var(--fg)}
+.pull cite{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);
+  font-style:normal}
+
+a.card{display:block;text-decoration:none;color:inherit;background:var(--panel);
+  border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:11px;padding:18px 20px;margin-bottom:14px;transition:none}
+a.card:hover{border-left-width:7px;padding-left:16px}
+.card .t{font-weight:700;font-size:17.5px;letter-spacing:-.01em}
+.card .d{font-size:14.5px;color:var(--muted);margin-top:7px}
+.card .m{font-size:12px;color:var(--muted);margin-top:11px;
+  font-variant-numeric:tabular-nums}
+.card .m span+span:before{content:"·";margin:0 8px}
+.card .m b{color:var(--fg);font-weight:650}
+.links{font-size:13.5px;margin-top:10px}
+.links a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
+.links a:hover{border-bottom-color:var(--accent)}
+.links span{color:var(--muted);margin:0 8px}
+
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;
+  padding:13px 15px;overflow:auto;font-size:13px;line-height:1.5;margin:14px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+p code{background:var(--code);border:1px solid var(--line);padding:1px 5px;
+  border-radius:4px;font-size:13.5px}
+.note{font-size:13.5px;color:var(--muted)}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--muted)}
+footer a{color:var(--accent)}
+@media (max-width:560px){
+  .wrap{padding:40px 16px 72px}
+  h1{font-size:27px}
+  .lede{font-size:16.5px}
+  table.gap-t th:nth-child(4),table.gap-t td:nth-child(4){display:none}
+}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>Three tools that read the contract<br>and the invoice</h1>
+<p class="lede">Most billing leakage is invisible because the two documents that
+would reveal it are never compared.</p>
+<p class="sub">Open source · Python · 717 tests · MIT</p>
+
+<div class="gap">
+<table class="gap-t">
+  <thead><tr><th>Tool category</th><th>Reads the contract</th>
+    <th>Reads the invoice</th><th>Cost</th></tr></thead>
+  <tbody>
+    <tr><td>Contract management<br><span class="note">Ironclad, Icertis</span></td>
+        <td class="yes">yes</td><td class="no">no</td>
+        <td class="note">$30k–200k/yr</td></tr>
+    <tr><td>AP automation<br><span class="note">Bill.com, Ramp, Coupa</span></td>
+        <td class="no">no</td><td class="yes">yes</td>
+        <td class="note">per-user SaaS</td></tr>
+    <tr><td>Recovery audit firms</td><td class="yes">yes</td><td class="yes">yes</td>
+        <td class="no">25–50% of recoveries</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="pull">
+Contingency auditors are “structurally motivated to find and close duplicate
+payments and simple overbilling, rather than to fix the rate card or
+accessorial table producing the drift every month.”
+<cite>— and spotting a rebate never invoked “requires reading the contract,
+not just the ledger.”</cite>
+</div>
+
+<h2>The tools</h2>
+
+<a class="card" href="clauseledger.html">
+  <div class="t">ClauseLedger — contract-aware invoice audit</div>
+  <div class="d">Turns contract clauses into machine-checkable obligations,
+    then audits every invoice line against them. Rate drift, dead surcharges,
+    rebates nobody invoked, credits nobody claimed — each citing its clause.</div>
+  <div class="m"><span><b>264</b> tests</span><span><b>14</b> rules</span>
+    <span><b>59,587.25 USD</b> recoverable on the sample</span></div>
+  <div class="links">View the dispute pack
+    <span>·</span><a href="https://github.com/Krishna-44/clauseledger">source</a></div>
+</a>
+
+<a class="card" href="renewal-radar.html">
+  <div class="t">Renewal Radar — when the decision is actually due</div>
+  <div class="d">Auto-renewals get missed by people who knew the date. The date
+    that matters is earlier: notice spends days in transit, and an organisation
+    spends weeks deciding. This chains both backwards from the term end.</div>
+  <div class="m"><span><b>218</b> tests</span><span><b>8</b> agreements</span>
+    <span><b>426,000 USD</b> still actionable</span></div>
+  <div class="links">View the portfolio brief
+    <span>·</span><a href="https://github.com/Krishna-44/renewal-radar">source</a></div>
+</a>
+
+<a class="card" href="rxaudit.html">
+  <div class="t">RxAudit — pharmaceutical purchase audit</div>
+  <div class="d">A “10+1” scheme short by one unit is a price rise that appears
+    nowhere in the rate column. Works out landed cost per received unit against
+    the MRP/PTR/PTS ladder, and keeps claim, compliance and margin apart.</div>
+  <div class="m"><span><b>235</b> tests</span><span><b>21</b> checks</span>
+    <span><b>6,867.18 INR</b> recoverable</span></div>
+  <div class="links">View the purchase audit
+    <span>·</span><a href="https://github.com/Krishna-44/rxaudit">source</a></div>
+</a>
+
+<h2>What the pages above are</h2>
+<p class="note">Each one is the unedited output of its tool running against its
+own bundled sample — not a mock-up. Regenerate all three with
+<code>./build.sh</code>, and the reports here update to whatever the code
+currently produces.</p>
+
+<h2>Running them yourself</h2>
+<p class="note">ClauseLedger also ships a web UI, which needs a Python process
+and so cannot run on a static site:</p>
+<pre><code>git clone https://github.com/Krishna-44/clauseledger.git
+cd clauseledger &amp;&amp; pip install -e ".[dev]"
+clauseledger serve     <span style="color:var(--muted)"># → http://127.0.0.1:8077</span></code></pre>
+<p class="note">The other two are command-line tools:</p>
+<pre><code>radar demo       <span style="color:var(--muted)"># renewal deadlines across a portfolio</span>
+rxaudit demo     <span style="color:var(--muted)"># purchase-invoice audit</span></code></pre>
+
+<footer>
+All figures come from <strong>synthetic sample data</strong> and are
+reproducible from each repository's <code>demo</code> command. Nothing here is
+legal, tax or financial advice — every finding cites the clause and the invoice
+line it came from precisely so a human checks it.
+<br><br>
+Built by <a href="https://github.com/Krishna-44">Krishna Goyal</a> · MIT
+</footer>
+
+</div></body></html>
