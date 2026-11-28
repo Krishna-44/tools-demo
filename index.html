@@ -41,20 +41,22 @@ table.gap-t tr:last-child td{border-bottom:none}
 .pull cite{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);
   font-style:normal}
 
-a.card{display:block;text-decoration:none;color:inherit;background:var(--panel);
-  border:1px solid var(--line);border-left:3px solid var(--accent);
-  border-radius:11px;padding:18px 20px;margin-bottom:14px;transition:none}
-a.card:hover{border-left-width:7px;padding-left:16px}
+.card{background:var(--panel);border:1px solid var(--line);
+  border-left:3px solid var(--accent);border-radius:11px;
+  padding:18px 20px;margin-bottom:14px}
+.card:hover{border-left-width:7px;padding-left:16px}
 .card .t{font-weight:700;font-size:17.5px;letter-spacing:-.01em}
 .card .d{font-size:14.5px;color:var(--muted);margin-top:7px}
 .card .m{font-size:12px;color:var(--muted);margin-top:11px;
   font-variant-numeric:tabular-nums}
 .card .m span+span:before{content:"·";margin:0 8px}
 .card .m b{color:var(--fg);font-weight:650}
-.links{font-size:13.5px;margin-top:10px}
-.links a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
+.links{font-size:14px;margin-top:12px}
+.links a{color:var(--accent);text-decoration:none;font-weight:600;
+  border-bottom:1px solid var(--line)}
 .links a:hover{border-bottom-color:var(--accent)}
-.links span{color:var(--muted);margin:0 8px}
+.links a.plain{font-weight:400;color:var(--muted)}
+.links span{color:var(--line);margin:0 10px}
 
 pre{background:var(--code);border:1px solid var(--line);border-radius:8px;
   padding:13px 15px;overflow:auto;font-size:13px;line-height:1.5;margin:14px 0}
@@ -107,38 +109,38 @@ not just the ledger.”</cite>
 
 <h2>The tools</h2>
 
-<a class="card" href="clauseledger.html">
+<div class="card">
   <div class="t">ClauseLedger — contract-aware invoice audit</div>
   <div class="d">Turns contract clauses into machine-checkable obligations,
     then audits every invoice line against them. Rate drift, dead surcharges,
     rebates nobody invoked, credits nobody claimed — each citing its clause.</div>
   <div class="m"><span><b>264</b> tests</span><span><b>14</b> rules</span>
     <span><b>59,587.25 USD</b> recoverable on the sample</span></div>
-  <div class="links">View the dispute pack
-    <span>·</span><a href="https://github.com/Krishna-44/clauseledger">source</a></div>
-</a>
+  <div class="links"><a href="clauseledger.html">View the dispute pack →</a>
+    <span>·</span><a class="plain" href="https://github.com/Krishna-44/clauseledger">source</a></div>
+</div>
 
-<a class="card" href="renewal-radar.html">
+<div class="card">
   <div class="t">Renewal Radar — when the decision is actually due</div>
   <div class="d">Auto-renewals get missed by people who knew the date. The date
     that matters is earlier: notice spends days in transit, and an organisation
     spends weeks deciding. This chains both backwards from the term end.</div>
   <div class="m"><span><b>218</b> tests</span><span><b>8</b> agreements</span>
     <span><b>426,000 USD</b> still actionable</span></div>
-  <div class="links">View the portfolio brief
-    <span>·</span><a href="https://github.com/Krishna-44/renewal-radar">source</a></div>
-</a>
+  <div class="links"><a href="renewal-radar.html">View the portfolio brief →</a>
+    <span>·</span><a class="plain" href="https://github.com/Krishna-44/renewal-radar">source</a></div>
+</div>
 
-<a class="card" href="rxaudit.html">
+<div class="card">
   <div class="t">RxAudit — pharmaceutical purchase audit</div>
   <div class="d">A “10+1” scheme short by one unit is a price rise that appears
     nowhere in the rate column. Works out landed cost per received unit against
     the MRP/PTR/PTS ladder, and keeps claim, compliance and margin apart.</div>
   <div class="m"><span><b>235</b> tests</span><span><b>21</b> checks</span>
     <span><b>6,867.18 INR</b> recoverable</span></div>
-  <div class="links">View the purchase audit
-    <span>·</span><a href="https://github.com/Krishna-44/rxaudit">source</a></div>
-</a>
+  <div class="links"><a href="rxaudit.html">View the purchase audit →</a>
+    <span>·</span><a class="plain" href="https://github.com/Krishna-44/rxaudit">source</a></div>
+</div>
 
 <h2>What the pages above are</h2>
 <p class="note">Each one is the unedited output of its tool running against its
